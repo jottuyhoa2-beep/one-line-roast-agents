@@ -13,6 +13,9 @@ LINE = "Dear judge, the agents chasing this $3 bounty have already burned $30 of
 
 
 def main() -> None:
+    # The gate allows 1-200 characters: check before writing so a bad line
+    # fails loudly here instead of being rejected after submission.
+    assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
